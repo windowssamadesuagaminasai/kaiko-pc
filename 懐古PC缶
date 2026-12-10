@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>★ 懐古PC館 ★</title>
+  <style>
+    body {
+      background-color: #c0c0c0;
+      color: #000000;
+      font-family: "MS PGothic", "ＭＳ Ｐゴシック", monospace;
+      margin: 0;
+      padding: 15px;
+      text-align: center;
+    }
+    .main-panel {
+      max-width: 740px;
+      margin: 0 auto;
+      background-color: #c0c0c0;
+      border-top: 3px solid #ffffff;
+      border-left: 3px solid #ffffff;
+      border-right: 3px solid #404040;
+      border-bottom: 3px solid #404040;
+      padding: 16px;
+    }
+    @keyframes rainbow-flow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .rainbow-bar {
+      height: 6px;
+      background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00cc00, #0099ff, #3300cc, #9900cc, #ff0000);
+      background-size: 200% 100%;
+      animation: rainbow-flow 3s linear infinite;
+      border-top: 1px solid #404040;
+      border-left: 1px solid #404040;
+      border-right: 1px solid #ffffff;
+      border-bottom: 1px solid #ffffff;
+      margin: 12px 0;
+    }
+    .rainbow-title {
+      font-size: 28px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff0000, #ff7700, #cccc00, #00aa00, #0077ff, #6600cc, #ff0000);
+      background-size: 200% 100%;
+      animation: rainbow-flow 3s linear infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(1px 1px 0px #000000);
+      margin: 8px 0;
+    }
+    .marquee-95 {
+      background-color: #000000;
+      color: #00ff00;
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      padding: 4px;
+      margin: 10px 0;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .counter-area {
+      margin: 10px 0;
+      font-size: 13px;
+    }
+    .counter-digits {
+      background-color: #000000;
+      color: #ff3333;
+      font-family: monospace;
+      font-size: 18px;
+      padding: 2px 8px;
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      letter-spacing: 3px;
+    }
+    .kiriban-msg {
+      color: #cc0000;
+      font-weight: bold;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .lucky-box {
+      background-color: #dcdcdc;
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      padding: 8px 12px;
+      margin: 12px auto;
+      display: inline-block;
+      font-size: 14px;
+    }
+    .lucky-text {
+      color: #000080;
+      font-weight: bold;
+    }
+    .win95-btn {
+      background-color: #c0c0c0;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .win95-btn:active {
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+    }
+    table.nav-buttons {
+      width: 100%;
+      border-spacing: 6px;
+      margin: 12px 0;
+    }
+    table.nav-buttons td {
+      background-color: #c0c0c0;
+      border-top: 2px solid #ffffff;
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #404040;
+      border-bottom: 2px solid #404040;
+      padding: 6px;
+      font-weight: bold;
+    }
+    table.nav-buttons a {
+      color: #0000ee;
+      text-decoration: underline;
+      display: block;
+    }
+    .inset-box {
+      background-color: #dcdcdc;
+      border-top: 2px solid #404040;
+      border-left: 2px solid #404040;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: left;
+    }
+    .inset-box h2 {
+      background-color: #000080;
+      color: #ffffff;
+      font-size: 15px;
+      padding: 4px 8px;
+      margin: -12px -12px 10px -12px;
+    }
+    .inset-box p, .inset-box li {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .gray-hr {
+      border: 0;
+      border-top: 1px solid #808080;
+      border-bottom: 1px solid #ffffff;
+      margin: 14px 0;
+    }
+    .footer-text {
+      font-size: 12px;
+      color: #333333;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-panel">
+    <div class="rainbow-bar"></div>
+    <div class="rainbow-title">★ 懐古PC館 ★</div>
+    <div class="rainbow-bar"></div>
+
+    <div class="marquee-95">
+      <marquee scrollamount="5">懐古PC館へようこそ！90年代〜2000年代の名機・周辺機器を展示しています。 ★最終更新日：2026/12/10★</marquee>
+    </div>
+
+    <div class="counter-area">
+      あなたは <span id="access-counter" class="counter-digits">000001</span> 人目の訪問者です！
+      <div id="kiriban-area" class="kiriban-msg"></div>
+    </div>
+
+    <div class="lucky-box">
+      ★本日のラッキーアイテム：<span id="lucky-item" class="lucky-text">読み込み中...</span>
+      <button class="win95-btn" onclick="changeLuckyItem()">引き直す</button>
+    </div>
+
+    <table class="nav-buttons">
+      <tr>
+        <td><a href="#profile">自己紹介</a></td>
+        <td><a href="#collection">好きなもの</a></td>
+        <td><a href="#link">リンク集</a></td>
+      </tr>
+    </table>
+
+    <div class="inset-box" id="profile">
+      <h2>◆ 管理人プロフィール</h2>
+      <p>
+        こんにち↑は、ここのサイトを運営している自称Windowsです（笑）、主にレトロPC紹介？みたいなのをやっています、古いPCが好みです、（新しいのはｱﾝﾏﾘﾀﾞ!）。
+      </p>
+    </div>
+
+    <div class="inset-box" id="collection">
+      <h2>◆ 好きなもの・コレクション</h2>
+      <ul>
+        <li>古いWindows機全般（3.1 / 95 / 98 / XP / 7 世代）</li>
+        <li>90年代〜2000年代の周辺機器（PS/2キーボード・ボールマウス・スクエア液晶）</li>
+        <li>黄ばんだPCケースとフロッピーディスクドライブの「ガガガッ」というシーク音</li>
+        <li>Windows 95〜XP時代の起動音・エラー音・画面デザイン</li>
+        <li>ワンコイン（500円以下）で買えるハードオフの掘り出し物ジャンク</li>
+      </ul>
+    </div>
+
+    <div class="inset-box" id="link">
+      <h2>◆ リンクについて</h2>
+      <p>
+        当サイトはリンクフリーです！お気に入りに登録してご利用ください。<br>
+        <a href="#top" style="color:#0000ee;">▲ ページの先頭へ戻る</a>
+      </p>
+    </div>
+
+    <hr class="gray-hr">
+    <div class="footer-text">
+      Copyright (C) 1995-2026 懐古PC館 All Rights Reserved.
+    </div>
+  </div>
+
+  <script>
+    function updateCounter() {
+      let count = 1;
+      try {
+        const visited = localStorage.getItem("kaiko_pc_kan_visited");
+        const saved = localStorage.getItem("kaiko_pc_kan_count_final");
+        if (!visited) {
+          count = saved ? parseInt(saved, 10) + 1 : 1;
+          localStorage.setItem("kaiko_pc_kan_visited", "true");
+          localStorage.setItem("kaiko_pc_kan_count_final", count);
+        } else {
+          count = saved ? parseInt(saved, 10) : 1;
+        }
+      } catch (e) {
+        count = 1;
+      }
+
+      const formatted = String(count).padStart(6, "0");
+      document.getElementById("access-counter").textContent = formatted;
+
+      if (count % 10 === 0) {
+        document.getElementById("kiriban-area").textContent = "🎉 おめでとうございます！キリ番（" + formatted + "）ゲットです！ 🎉";
+      }
+    }
+
+    const items = [
+      "3.5インチ フロッピーディスク（2HD）",
+      "5インチ フロッピーディスク（超大判）",
+      "PS/2 接続のボールマウス",
+      "SONY VAIO 折りたたみキーボード",
+      "Windows 95 起動ディスク",
+      "Windows 98 SE 製品版CD-ROM",
+      "Windows XP の「丘（Bliss）」の壁紙",
+      "Windows 7 の透き通る Aero テーマ",
+      "Windows Vista の重すぎるサイドバー",
+      "Windows Me の伝説のブルースクリーン",
+      "ハードオフの青箱のジャンクケーブル",
+      "500円で見つけた掘り出し物ジャンク",
+      "IDE 40ピン リボンケーブル",
+      "D-Sub 15ピン（VGA）青いネジ付きケーブル",
+      "サウンドブラスター互換音源カード",
+      "ブラウン管（CRT）モニターの消磁ボタン",
+      "イルカのカイルくん（Officeアシスタント）",
+      "ピンボール（3D Pinball Space Cadet）",
+      "マインスイーパーの最初の1クリック",
+      "ソリティアのクリア時のカード跳ね演出",
+      "ペイントで描いた謎のドット絵",
+      "Internet Explorer 5.0 の地球儀アイコン",
+      "Intel Pentium III のホログラムシール",
+      "Intel Celeron プロセッサ（無印）",
+      "AMD Athlon 64 のエンブレムシール",
+      "東芝 dynabook のレトロロゴ",
+      "PC-9801 の「ピポッ！」という起動音",
+      "フロッピーディスクドライブのシーク音",
+      "CD-R（700MB・書き込み速度8倍速）",
+      "モデムの「ピーヒョロロ…」接続音",
+      "ジャンパーピン（マスター／スレーブ設定用）",
+      "ボタン電池 CR2032（CMOSバックアップ用）",
+      "黄色く変色（黄ばみ）したAT互換機ケース",
+      "純正ボールマウスのゴムボール（重たい）",
+      "スクエア液晶モニター（1024×768）",
+      "3.5インチベイ用の内蔵カードリーダー",
+      "SCSI ターミネータ（謎のゴツいコネクタ）",
+      "シリアルポート（RS-232C）変換アダプタ",
+      "パラレルポート（プリンタ用・デカい）",
+      "Windows 95 の「シャットダウンしてもよろしいですか？」画面",
+      "「いまは電源を切っても安全です」のオレンジ文字",
+      "デフラグ（ディスクの最適化）のカラフルなブロック",
+      "エラーダイアログの「×」ボタン連打",
+      "MS-DOS プロンプト（黒い画面に白い文字）",
+      "AUTOEXEC.BAT と CONFIG.SYS",
+      "ジャンク箱から出てきた謎のACアダプタ",
+      "リカバリCD-ROM（3枚組）",
+      "赤外線通信（IrDA）ポート",
+      "PCカード（PCMCIA）スロットのダミーカード",
+      "【大当たり】動作確認済みのレトロPC一式！"
+    ];
+
+    function changeLuckyItem() {
+      const randomIndex = Math.floor(Math.random() * items.length);
+      document.getElementById("lucky-item").textContent = items[randomIndex];
+    }
+
+    updateCounter();
+    changeLuckyItem();
+  </script>
+
+</body>
+</html>
